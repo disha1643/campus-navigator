@@ -1,0 +1,65 @@
+
+.campus-footer {
+  background: #101B35;
+  color: #FFFFFF;
+  padding: 35px 5% 18px;
+  margin-top: 40px;
+}
+
+.footer-content {
+  max-width: 1300px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.footer-brand h2 {
+  color: white;
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.footer-brand h2 span {
+  color: #83B9FF;
+}
+
+.footer-brand p {
+  color: #AAB7CC;
+  font-size: 13px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #C3CCDA;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.footer-links a:hover {
+  color: #83B9FF;
+}
+
+.footer-bottom {
+  max-width: 1300px;
+  margin: 25px auto 0;
+  padding-top: 17px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  text-align: center;
+  color: #8491A8;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

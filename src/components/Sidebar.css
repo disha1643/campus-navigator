@@ -1,0 +1,137 @@
+
+.campus-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: #101B35;
+  color: #FFFFFF;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.sidebar-logo {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: #3478D4;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.sidebar-brand h2 {
+  color: white;
+  font-size: 18px;
+}
+
+.sidebar-brand h2 span {
+  color: #83B9FF;
+}
+
+.sidebar-brand p {
+  color: #AAB7CC;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.sidebar-section-title {
+  color: #8491A8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 30px 10px 14px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  color: #C3CCDA;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.sidebar-link:hover {
+  background: #172642;
+  color: white;
+}
+
+.sidebar-link.active {
+  background: #3478D4;
+  color: white;
+  box-shadow: 0 5px 15px rgba(52,120,212,0.25);
+}
+
+.sidebar-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 20px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.sidebar-help {
+  background: #172642;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.sidebar-help h3 {
+  color: white;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.sidebar-help p {
+  color: #AAB7CC;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.sidebar-logout {
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: #FFB4B4;
+  padding: 13px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.sidebar-logout:hover {
+  background: rgba(220,38,38,0.15);
+}
+
+.sidebar-logout span {
+  margin-right: 10px;
+}
+
+@media (max-width: 768px) {
+  .campus-sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+}

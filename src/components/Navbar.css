@@ -1,0 +1,138 @@
+
+.main-navbar {
+  width: 100%;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-container {
+  max-width: 1400px;
+  min-height: 78px;
+  margin: auto;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  background: #101B35;
+  color: #FFFFFF;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.brand-text h2 {
+  font-size: 19px;
+  color: #101B35;
+  margin: 0;
+}
+
+.brand-text h2 span {
+  color: #3478D4;
+}
+
+.brand-text small {
+  color: #8491A8;
+  font-size: 11px;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar-links > a {
+  color: #52617A;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.navbar-links > a:hover,
+.navbar-links > a.active {
+  color: #3478D4;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-actions a {
+  padding: 11px 19px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.navbar-login {
+  color: #172642;
+  border: 1px solid #E2E8F0;
+}
+
+.navbar-register {
+  color: white;
+  background: #3478D4;
+}
+
+.navbar-register:hover {
+  background: #101B35;
+}
+
+.mobile-menu-btn {
+  display: none;
+  border: none;
+  background: transparent;
+  color: #101B35;
+  font-size: 26px;
+}
+
+@media (max-width: 850px) {
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .navbar-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    width: 100%;
+    padding: 22px;
+    background: white;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    box-shadow: 0 10px 20px rgba(16, 27, 53, 0.08);
+  }
+
+  .navbar-links.active {
+    display: flex;
+  }
+
+  .navbar-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navbar-actions a {
+    text-align: center;
+  }
+}

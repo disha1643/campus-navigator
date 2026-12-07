@@ -1,0 +1,90 @@
+
+.location-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 20px rgba(16, 27, 53, 0.05);
+  transition: 0.25s ease;
+}
+
+.location-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(52, 120, 212, 0.12);
+  border-color: #83B9FF;
+}
+
+.location-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.location-card-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #EAF2FF;
+  border-radius: 13px;
+  font-size: 23px;
+}
+
+.location-floor {
+  background: #F2F5FA;
+  color: #52617A;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.location-card h3 {
+  color: #101B35;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.location-room {
+  color: #3478D4;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.location-description {
+  color: #8491A8;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.location-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #E2E8F0;
+  padding-top: 16px;
+  margin-top: 18px;
+}
+
+.location-card-bottom > span {
+  color: #52617A;
+  font-size: 12px;
+}
+
+.location-card-bottom button {
+  border: none;
+  background: #3478D4;
+  color: white;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.location-card-bottom button:hover {
+  background: #101B35;
+}
