@@ -1,59 +1,58 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  Search,
-  MapPin,
-  ArrowRight,
-  GraduationCap,
-  Building2,
-  BookOpen,
-  FlaskConical,
-  Laptop,
-  Users,
-  Compass,
-  Navigation,
-  ShieldCheck,
-  ChevronRight,
-  LocateFixed,
-  Menu
-} from "lucide-react";
-
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import "./Home.css";
 
-const facilities = [
-  {
-    name: "Classrooms",
-    description: "Find your classroom quickly and easily.",
-    icon: Building2
-  },
-  {
-    name: "Laboratories",
-    description: "Locate practical labs and equipment rooms.",
-    icon: FlaskConical
-  },
-  {
-    name: "Library",
-    description: "Find the college library and study areas.",
-    icon: BookOpen
-  },
-  {
-    name: "Computer Labs",
-    description: "Navigate to computer laboratories.",
-    icon: Laptop
-  },
-  {
-    name: "Faculty Offices",
-    description: "Find HOD offices and faculty rooms.",
-    icon: Users
-  },
-  {
-    name: "College Offices",
-    description: "Find administration and important offices.",
-    icon: GraduationCap
-  }
+// NEW CAMPUS NAVIGATOR LOGO
+function CampusLogo({ light = false }) {
+  return (
+    <div className={`brand ${light ? "brand-light" : ""}`}>
+      <div className="brand-icon">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path
+            d="M7 19L24 8L41 19V40H7V19Z"
+            fill="#8060C5"
+          />
+          <path
+            d="M15 22H33V40H15V22Z"
+            fill="#F1ECFA"
+          />
+          <path
+            d="M20 26H28V40H20V26Z"
+            fill="#4B3285"
+          />
+          <path
+            d="M5 19L24 6L43 19"
+            stroke="#4B3285"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M35 8C35 4.7 37.5 2 40.5 2C43.5 2 46 4.7 46 8C46 12 40.5 17 40.5 17C40.5 17 35 12 35 8Z"
+            fill="#B69AF2"
+            stroke="#4B3285"
+            strokeWidth="1.4"
+          />
+          <circle cx="40.5" cy="8" r="2" fill="#4B3285" />
+        </svg>
+      </div>
+
+      <div className="brand-text">
+        <strong>Campus Navigator</strong>
+        <span>Explore Your Campus</span>
+      </div>
+    </div>
+  );
+}
+
+const quickLinks = [
+  { icon: "▦", title: "Classrooms", desc: "Find your classroom quickly and easily.", link: "/navigation" },
+  { icon: "♙", title: "Laboratories", desc: "Locate practical labs and equipment rooms.", link: "/navigation" },
+  { icon: "▤", title: "Library", desc: "Find the library and study areas.", link: "/navigation" },
+  { icon: "▣", title: "Computer Labs", desc: "Navigate to computer laboratories.", link: "/navigation" },
+  { icon: "♧", title: "Faculty Offices", desc: "Find staff offices and faculty rooms.", link: "/faculty" },
+  { icon: "⌂", title: "College Offices", desc: "Find administrative departments.", link: "/departments" },
 ];
 
 const departments = [
@@ -64,370 +63,255 @@ const departments = [
   "Electrical Engineering",
   "Information Technology",
   "Information & Communication Technology",
-  "Textile Design"
+  "Textile Design",
 ];
 
-const sampleLocations = [
-  {
-    name: "Computer Department",
-    type: "Department",
-    floor: "Floor details to be added"
-  },
-  {
-    name: "HOD Office",
-    type: "Office",
-    floor: "Floor details to be added"
-  },
-  {
-    name: "Library",
-    type: "Facility",
-    floor: "Floor details to be added"
-  },
-  {
-    name: "Computer Laboratory",
-    type: "Laboratory",
-    floor: "Floor details to be added"
-  },
-  {
-    name: "Principal Office",
-    type: "Office",
-    floor: "Floor details to be added"
-  }
-];
-
-function Home() {
-  const [search, setSearch] = useState("");
-  const [results, setResults] = useState([]);
-  const [searched, setSearched] = useState(false);
-
-  function handleSearch(e) {
-    e.preventDefault();
-
-    if (!search.trim()) {
-      setResults([]);
-      setSearched(false);
-      return;
-    }
-
-    const filtered = sampleLocations.filter((location) =>
-      location.name.toLowerCase().includes(search.trim().toLowerCase())
-    );
-
-    setResults(filtered);
-    setSearched(true);
-  }
-
+function CampusMapPreview() {
   return (
-    <>
-      <Navbar />
+    <div className="map-card">
+      <div className="map-heading">
+        <div>
+          <span className="eyebrow">CAMPUS OVERVIEW</span>
+          <h3>Explore Your College</h3>
+        </div>
+        <div className="map-action">⌖</div>
+      </div>
 
-      <main className="home-page">
-        {/* HERO SECTION */}
-        <section className="home-hero">
-          <div className="home-container hero-grid">
-            <div className="hero-content">
-              <div className="hero-label">
-                <span className="hero-label-dot"></span>
-                SMART CAMPUS NAVIGATION SYSTEM
-              </div>
+      <div className="campus-map">
+        <div className="map-building building-one">
+          <span>ACADEMIC</span>
+          <strong>BUILDING</strong>
+        </div>
+        <div className="map-building building-two">
+          <span>COLLEGE</span>
+          <strong>OFFICE</strong>
+        </div>
+        <div className="map-building building-three">
+          <span>LABORATORY</span>
+        </div>
+        <div className="map-building building-four">
+          <span>LIBRARY</span>
+        </div>
 
-              <h1>
-                Find Your Way
-                <span>Around Campus.</span>
-              </h1>
+        <div className="map-road road-horizontal" />
+        <div className="map-road road-vertical" />
+        <div className="map-path" />
+        <div className="map-pin">●</div>
+      </div>
 
-              <p className="hero-description">
-                Explore your college with ease. Find classrooms,
-                laboratories, faculty offices and important locations
-                with Campus Navigator.
-              </p>
-
-              <form className="home-search" onSubmit={handleSearch}>
-                <Search size={21} />
-
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search classroom, lab, HOD office..."
-                  aria-label="Search campus location"
-                />
-
-                <button type="submit">
-                  Search <ArrowRight size={18} />
-                </button>
-              </form>
-
-              {searched && (
-                <div className="search-results">
-                  <h3>Search Results</h3>
-
-                  {results.length > 0 ? (
-                    results.map((item, index) => (
-                      <div className="search-result-item" key={index}>
-                        <div>
-                          <strong>{item.name}</strong>
-                          <p>{item.type} · {item.floor}</p>
-                        </div>
-
-                        <Link to="/campus-map">
-                          View Map <ArrowRight size={15} />
-                        </Link>
-                      </div>
-                    ))
-                  ) : (
-                    <p className="no-results">
-                      No matching sample locations found. Try another name.
-                    </p>
-                  )}
-
-                  <small>
-                    This search currently uses sample data. Actual locations
-                    will be connected to the campus database.
-                  </small>
-                </div>
-              )}
-
-              <div className="hero-benefits">
-                <span><ShieldCheck size={18} /> Easy Navigation</span>
-                <span><Compass size={18} /> Campus Map</span>
-              </div>
-            </div>
-
-            {/* CAMPUS MAP PREVIEW */}
-            <div className="hero-visual">
-              <div className="map-preview-card">
-                <div className="map-preview-heading">
-                  <div>
-                    <span>CAMPUS OVERVIEW</span>
-                    <h3>Explore Your College</h3>
-                  </div>
-                  <div className="map-heading-icon">
-                    <MapPin size={24} />
-                  </div>
-                </div>
-
-                <div className="illustration-map">
-                  <svg viewBox="0 0 500 360" role="img" aria-label="Illustrative campus map">
-                    <rect width="500" height="360" rx="18" fill="#EDF4FC" />
-                    <path
-                      d="M0 180 H500 M250 0 V360"
-                      stroke="#D2DEED"
-                      strokeWidth="23"
-                      fill="none"
-                    />
-
-                    <rect x="25" y="25" width="185" height="115" rx="12" fill="#C7DDF8" />
-                    <rect x="290" y="25" width="185" height="115" rx="12" fill="#C8E6D4" />
-                    <rect x="25" y="220" width="185" height="115" rx="12" fill="#FCE5BD" />
-                    <rect x="290" y="220" width="185" height="115" rx="12" fill="#E4D8FA" />
-
-                    <g fill="#345475" fontSize="14" fontWeight="600" textAnchor="middle">
-                      <text x="117" y="82">ACADEMIC</text>
-                      <text x="117" y="102">BUILDING</text>
-                      <text x="382" y="82">COLLEGE</text>
-                      <text x="382" y="102">OFFICES</text>
-                      <text x="117" y="278">LABORATORIES</text>
-                      <text x="382" y="278">LIBRARY</text>
-                    </g>
-
-                    <path
-                      d="M250 180 L250 82 L382 82 L382 160 L117 160 L117 278"
-                      stroke="#3478D4"
-                      strokeWidth="6"
-                      strokeDasharray="9 8"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-
-                    <circle cx="250" cy="180" r="12" fill="#16A34A" stroke="white" strokeWidth="5" />
-                    <circle cx="117" cy="278" r="12" fill="#3478D4" stroke="white" strokeWidth="5" />
-                  </svg>
-
-                  <div className="map-locate-icon">
-                    <LocateFixed size={20} />
-                  </div>
-                </div>
-
-                <div className="map-preview-bottom">
-                  <div>
-                    <span>Navigation</span>
-                    <strong>Explore Campus Map</strong>
-                  </div>
-                  <Link to="/campus-map" aria-label="Explore campus map">
-                    <Navigation size={20} />
-                  </Link>
-                </div>
-
-                <p className="map-disclaimer">
-                  Illustrative preview – not the actual college floor plan.
-                </p>
-              </div>
-
-              <div className="floating-map-note">
-                <div><LocateFixed size={22} /></div>
-                <section>
-                  <strong>Find Your Destination</strong>
-                  <span>Explore campus easily</span>
-                </section>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FACILITIES */}
-        <section className="home-section facilities-section" id="facilities">
-          <div className="home-container">
-            <div className="section-heading">
-              <span>CAMPUS FACILITIES</span>
-              <h2>
-                Everything You Need,
-                <em> One Place.</em>
-              </h2>
-              <p>
-                Find important places and facilities inside your college
-                without wasting time.
-              </p>
-            </div>
-
-            <div className="facility-grid">
-              {facilities.map((facility) => {
-                const Icon = facility.icon;
-
-                return (
-                  <article className="facility-card" key={facility.name}>
-                    <div className="facility-icon">
-                      <Icon size={27} />
-                    </div>
-
-                    <h3>{facility.name}</h3>
-                    <p>{facility.description}</p>
-
-                    <Link to="/campus-map">
-                      Explore Location <ChevronRight size={17} />
-                    </Link>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* DEPARTMENTS */}
-        <section className="home-section departments-section" id="departments">
-          <div className="home-container">
-            <div className="department-heading-row">
-              <div className="section-heading section-heading-left">
-                <span>ACADEMIC DEPARTMENTS</span>
-                <h2>Explore Departments</h2>
-                <p>Find your department and related facilities.</p>
-              </div>
-
-              <Link to="/departments" className="view-all-link">
-                View All <ArrowRight size={18} />
-              </Link>
-            </div>
-
-            <div className="department-grid">
-              {departments.map((department, index) => (
-                <Link
-                  to="/departments"
-                  className="department-card"
-                  key={department}
-                >
-                  <div className="department-icon">
-                    <GraduationCap size={25} />
-                  </div>
-
-                  <h3>{department}</h3>
-                  <span>Department {index + 1}</span>
-
-                  <div className="department-explore">
-                    Explore <ArrowRight size={15} />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* HOW IT WORKS */}
-        <section className="home-section how-section" id="how-it-works">
-          <div className="home-container">
-            <div className="section-heading">
-              <span>SIMPLE PROCESS</span>
-              <h2>Navigate in Three Steps</h2>
-            </div>
-
-            <div className="steps-grid">
-              {[
-                {
-                  number: "01",
-                  icon: Search,
-                  title: "Search Location",
-                  description: "Enter the classroom, office, laboratory or destination you want to find."
-                },
-                {
-                  number: "02",
-                  icon: MapPin,
-                  title: "View Campus Map",
-                  description: "Explore the campus map and locate your destination."
-                },
-                {
-                  number: "03",
-                  icon: Navigation,
-                  title: "Follow the Route",
-                  description: "Use the available campus directions to reach your destination."
-                }
-              ].map((step) => {
-                const Icon = step.icon;
-
-                return (
-                  <article className="step-card" key={step.number}>
-                    <div className="step-icon">
-                      <Icon size={32} />
-                      <span>{step.number}</span>
-                    </div>
-
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* CALL TO ACTION */}
-        <section className="home-cta">
-          <div className="home-container cta-content">
-            <div className="cta-icon">
-              <Compass size={32} />
-            </div>
-
-            <h2>Ready to Explore Your Campus?</h2>
-            <p>
-              Start your campus journey with Campus Navigator.
-              Find your destination with ease.
-            </p>
-
-            <div className="cta-buttons">
-              <Link to="/register" className="cta-primary">
-                Get Started <ArrowRight size={18} />
-              </Link>
-
-              <Link to="/campus-map" className="cta-secondary">
-                Explore Campus
-              </Link>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </>
+      <div className="map-bottom">
+        <div>
+          <span className="eyebrow">Navigation</span>
+          <strong>Explore Campus Map</strong>
+        </div>
+        <Link to="/campus-map" className="map-go">➜</Link>
+      </div>
+    </div>
   );
 }
 
-export default Home;
+export default function Home() {
+  const [search, setSearch] = useState("");
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+
+    if (search.trim()) {
+      window.location.href = `/search?q=${encodeURIComponent(search.trim())}`;
+    }
+  };
+
+  return (
+    <main className="campus-home">
+
+      {/* NAVBAR */}
+      <nav className="home-navbar">
+        <Link to="/" className="brand-link">
+          <CampusLogo />
+        </Link>
+
+        <div className="nav-links">
+          <a href="#home">Home</a>
+          <a href="#quick-access">Explore</a>
+          <Link to="/departments">Departments</Link>
+          <Link to="/campus-map">Campus Map</Link>
+          <Link to="/login" className="nav-login">Login ↗</Link>
+        </div>
+
+        <button className="mobile-menu" aria-label="Menu">☰</button>
+      </nav>
+
+      {/* HERO SECTION */}
+      <section className="hero-section" id="home">
+        <div className="hero-container">
+
+          <div className="hero-content">
+            <span className="hero-tag">
+              ✦ SMART CAMPUS NAVIGATION SYSTEM
+            </span>
+
+            <h1>
+              Find Your Way
+              <br />
+              <span>Around Campus.</span>
+            </h1>
+
+            <p className="hero-description">
+              Explore your college with ease. Find classrooms,
+              laboratories, faculty offices and important locations
+              with Campus Navigator.
+            </p>
+
+            <form className="campus-search" onSubmit={handleSearch}>
+              <span className="search-icon">⌕</span>
+              <input
+                type="text"
+                placeholder="Search classrooms, labs, offices..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              <button type="submit">Search <span>→</span></button>
+            </form>
+
+            <div className="hero-features">
+              <span>✦ Easy Navigation</span>
+              <span>⌖ Campus Map</span>
+            </div>
+          </div>
+
+          <div className="hero-map">
+            <CampusMapPreview />
+            <div className="floating-note">
+              <div className="note-icon">⌖</div>
+              <div>
+                <strong>Find Your Destination</strong>
+                <span>Navigate your campus easily</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* QUICK ACCESS */}
+      <section className="quick-section" id="quick-access">
+        <div className="section-heading">
+          <div>
+            <span className="section-label">CAMPUS FACILITIES</span>
+            <h2>Everything You Need,<br />One Place.</h2>
+          </div>
+          <p>
+            Find the places you need and explore
+            your college campus effortlessly.
+          </p>
+        </div>
+
+        <div className="quick-grid">
+          {quickLinks.map((item, index) => (
+            <Link to={item.link} className="quick-card" key={index}>
+              <div className="quick-icon">{item.icon}</div>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+              <span className="card-link">Explore Location →</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* DEPARTMENTS */}
+      <section className="department-section" id="departments">
+        <div className="section-heading">
+          <div>
+            <span className="section-label">ACADEMIC DEPARTMENTS</span>
+            <h2>Explore<br />Departments</h2>
+          </div>
+          <Link to="/departments" className="view-all">
+            View All →
+          </Link>
+        </div>
+
+        <div className="department-grid">
+          {departments.map((department, index) => (
+            <Link
+              to="/departments"
+              className="department-card"
+              key={index}
+            >
+              <div className="department-icon">♧</div>
+              <h3>{department}</h3>
+              <span>Department</span>
+              <strong>Explore →</strong>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="steps-section">
+        <span className="section-label">SIMPLE PROCESS</span>
+        <h2>Navigate in Three Steps</h2>
+
+        <div className="steps-grid">
+          <div className="step-card">
+            <div className="step-icon">⌕</div>
+            <span className="step-number">01</span>
+            <h3>Search Location</h3>
+            <p>Enter the classroom, office, laboratory or destination you want to visit.</p>
+          </div>
+
+          <div className="step-card">
+            <div className="step-icon">⌖</div>
+            <span className="step-number">02</span>
+            <h3>View Campus Map</h3>
+            <p>Explore the campus map and locate your desired destination.</p>
+          </div>
+
+          <div className="step-card">
+            <div className="step-icon">➤</div>
+            <span className="step-number">03</span>
+            <h3>Follow the Route</h3>
+            <p>Use the available campus directions to reach your destination.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="cta-section">
+        <div className="cta-icon">⌖</div>
+        <h2>Ready to Explore Your Campus?</h2>
+        <p>
+          Start your campus journey with Campus Navigator.
+          Find your destination with ease.
+        </p>
+        <div className="cta-buttons">
+          <Link to="/login" className="cta-primary">Get Started →</Link>
+          <Link to="/campus-map" className="cta-secondary">Explore Campus</Link>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="home-footer">
+        <div className="footer-top">
+          <div>
+            <CampusLogo light />
+            <p>Your smart guide to exploring the campus.</p>
+          </div>
+
+          <div className="footer-links">
+            <Link to="/">Home</Link>
+            <Link to="/departments">Departments</Link>
+            <Link to="/campus-map">Campus Map</Link>
+            <Link to="/faculty">Faculty</Link>
+            <Link to="/login">Login</Link>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© 2026 Campus Navigator. All rights reserved.</span>
+          <span>Explore. Navigate. Discover.</span>
+        </div>
+      </footer>
+
+    </main>
+  );
+}

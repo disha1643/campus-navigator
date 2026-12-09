@@ -1,0 +1,16 @@
+
+.campus-logo {
+  display: block;
+  width: 180px;
+  height: auto;
+  object-fit: contain;
+}
+
+.campus-logo-home {
+  width: 125px;
+}
+
+.campus-logo-auth {
+  width: 190px;
+  margin: 0 auto 15px;
+}

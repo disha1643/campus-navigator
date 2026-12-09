@@ -1,0 +1,456 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+.register-page {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 18px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #F1ECFA, #E5D9FA, #F9E9F6);
+  font-family: 'DM Sans', sans-serif;
+  isolation: isolate;
+}
+
+/* ANIMATED BACKGROUND */
+
+.register-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.register-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .17;
+  background-image:
+    linear-gradient(#8060C5 1px, transparent 1px),
+    linear-gradient(90deg, #8060C5 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: radial-gradient(ellipse, black, transparent 75%);
+}
+
+.register-glow {
+  position: absolute;
+  border-radius: 50%;
+  animation: registerGlow 9s ease-in-out infinite alternate;
+}
+
+.glow-a {
+  width: 350px;
+  height: 350px;
+  background: #B69AF2;
+  opacity: .5;
+  top: -100px;
+  left: -90px;
+}
+
+.glow-b {
+  width: 390px;
+  height: 390px;
+  background: #E9A9D8;
+  opacity: .4;
+  bottom: -150px;
+  right: -90px;
+  animation-delay: -3s;
+}
+
+.glow-c {
+  width: 200px;
+  height: 200px;
+  background: #8060C5;
+  opacity: .16;
+  filter: blur(55px);
+  top: 35%;
+  right: 10%;
+}
+
+.register-shape {
+  position: absolute;
+  border: 1px solid #8060C555;
+  animation: registerFloat 8s ease-in-out infinite;
+}
+
+.shape-a {
+  width: 55px;
+  height: 55px;
+  top: 15%;
+  left: 17%;
+  border-radius: 15px;
+}
+
+.shape-b {
+  width: 30px;
+  height: 30px;
+  top: 25%;
+  right: 17%;
+  border-radius: 50%;
+  animation-delay: -2s;
+}
+
+.shape-c {
+  width: 65px;
+  height: 65px;
+  bottom: 14%;
+  left: 20%;
+  border-radius: 50%;
+  animation-delay: -4s;
+}
+
+.shape-d {
+  width: 40px;
+  height: 40px;
+  bottom: 25%;
+  right: 18%;
+  border-radius: 12px;
+  animation-delay: -1s;
+}
+
+@keyframes registerGlow {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(40px, 35px) scale(1.2); }
+}
+
+@keyframes registerFloat {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-25px) rotate(35deg); }
+}
+
+/* WRAPPER */
+
+.register-wrapper {
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  animation: registerEntrance .8s ease both;
+}
+
+@keyframes registerEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* BRAND */
+
+.register-brand {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.register-logo {
+  width: 61px;
+  height: 61px;
+  margin: auto auto 9px;
+  border-radius: 19px;
+  background: rgba(255,255,255,.8);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 30px #4B328525;
+  animation: registerLogoFloat 3s ease-in-out infinite;
+}
+
+.register-logo svg {
+  width: 49px;
+  height: 49px;
+}
+
+@keyframes registerLogoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.register-brand h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #4B3285;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.register-brand p {
+  font-size: 10px;
+  color: #8060C5;
+  letter-spacing: 1.2px;
+  margin-top: 5px;
+}
+
+/* REGISTER CARD */
+
+.register-card {
+  padding: 30px 34px;
+  border-radius: 24px;
+  background: rgba(255,255,255,.79);
+  border: 1px solid rgba(255,255,255,.95);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 25px 70px #4B328525,
+    inset 0 1px 0 white;
+}
+
+.register-welcome-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  color: white;
+  font-size: 21px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #8060C5, #B69AF2);
+  box-shadow: 0 6px 18px #8060c550;
+}
+
+.register-tag {
+  display: block;
+  text-align: center;
+  font-size: 9px;
+  color: #8060C5;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.register-card h2 {
+  text-align: center;
+  color: #4B3285;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  margin: 8px 0 5px;
+}
+
+.register-subtitle {
+  text-align: center;
+  color: #8D849F;
+  font-size: 11px;
+  margin: 0 0 23px;
+}
+
+/* FORM FIELDS */
+
+.register-field {
+  margin-bottom: 13px;
+}
+
+.register-field label {
+  display: block;
+  color: #4B3285;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.register-input-box {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid #E4D9F5;
+  border-radius: 10px;
+  background: rgba(255,255,255,.9);
+  transition: .3s;
+}
+
+.register-input-box:focus-within {
+  border-color: #8060C5;
+  box-shadow: 0 0 0 4px #B69AF233;
+  transform: translateY(-2px);
+}
+
+.register-input-box > span {
+  color: #8060C5;
+  font-size: 16px;
+}
+
+.register-input-box input,
+.register-input-box select {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #30234D;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.register-input-box input::placeholder,
+.register-input-box select:invalid {
+  color: #B2A9C1;
+}
+
+.register-input-box select {
+  cursor: pointer;
+}
+
+.register-input-box select:has(option:checked:first-child) {
+  color: #B2A9C1;
+}
+
+.register-toggle {
+  border: none;
+  background: transparent;
+  color: #8060C5;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* VALIDATION */
+
+.register-error {
+  padding: 10px 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  background: #FCE8EE;
+  color: #C43F62;
+  font-size: 11px;
+}
+
+/* SUBMIT BUTTON */
+
+.register-submit {
+  width: 100%;
+  height: 49px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 17px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #4B3285, #8060C5, #B69AF2);
+  background-size: 200% auto;
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #8060c540;
+  transition: .35s;
+}
+
+.register-submit:hover {
+  background-position: right center;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px #8060c560;
+}
+
+.register-submit:active {
+  transform: scale(.98);
+}
+
+.register-submit:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.register-arrow {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #ffffff30;
+  font-size: 17px;
+}
+
+/* LOGIN LINK */
+
+.register-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 15px;
+  color: #A49AB4;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.register-divider::before,
+.register-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #E9E1F3;
+}
+
+.register-login-text {
+  text-align: center;
+  color: #8C829F;
+  font-size: 11px;
+  margin: 0;
+}
+
+.register-login-text a {
+  color: #8060C5;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.register-login-text a:hover {
+  color: #4B3285;
+  text-decoration: underline;
+}
+
+/* FOOTER */
+
+.register-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  color: #77658F;
+  font-size: 9px;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .register-page {
+    padding: 25px 15px;
+  }
+
+  .register-card {
+    padding: 25px 20px;
+    border-radius: 20px;
+  }
+
+  .register-brand h1 {
+    font-size: 19px;
+  }
+
+  .register-card h2 {
+    font-size: 22px;
+  }
+
+  .register-input-box {
+    height: 45px;
+  }
+
+  .register-footer {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-page *,
+  .register-page *::before,
+  .register-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
