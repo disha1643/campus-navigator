@@ -1,158 +1,213 @@
 
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import CampusLogo from "../components/CampusLogo";
-import "./Register.css";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  User,
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  GraduationCap,
+  Hash,
+  ShieldCheck,
+} from "lucide-react";
+import { supabase } from "../supabaseClient";
+import "./Auth.css";
 
-function RegisterLogo() {
-  return (
-    <div className="register-logo">
-      <svg viewBox="0 0 64 64" fill="none">
-        <path d="M9 27L32 11L55 27V54H9V27Z" fill="#8060C5"/>
-        <path d="M17 30H47V54H17V30Z" fill="#F1ECFA"/>
-        <path d="M27 36H37V54H27V36Z" fill="#4B3285"/>
-        <path d="M6 27L32 8L58 27" stroke="#4B3285" strokeWidth="3" strokeLinecap="round"/>
-        <path d="M43 13C43 7 47 3 52 3C57 3 61 7 61 13C61 20 52 28 52 28C52 28 43 20 43 13Z" fill="#B69AF2" stroke="#4B3285" strokeWidth="2"/>
-        <circle cx="52" cy="13" r="3" fill="#4B3285"/>
-      </svg>
-    </div>
-  );
-}
+export default function Register() {
+  const navigate = useNavigate();
 
-export default function Register({
-  onRegister,
-  loading = false,
-  error = ""
-}) {
-  const [form, setForm] = useState({
-    fullName: "",
-    email: "",
-    department: "",
-    rollNumber: "",
-    password: "",
-    confirmPassword: ""
-  });
-
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [studentId, setStudentId] = useState("");
+  const [department, setDepartment] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [validationError, setValidationError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
 
-  const updateField = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value
-    });
-    setValidationError("");
-  };
+  const checks = [
+    password.length >= 8,
+    /[A-Z]/.test(password),
+    /[0-9]/.test(password),
+    /[^A-Za-z0-9]/.test(password),
+  ];
 
-  const handleSubmit = (e) => {
+  const strength = checks.filter(Boolean).length;
+
+  const handleRegister = async (e) => {
     e.preventDefault();
-    setValidationError("");
+    setError("");
+    setMessage("");
 
-    if (form.password !== form.confirmPassword) {
-      setValidationError("Passwords do not match!");
+    if (password.length < 8) {
+      setError("Password must contain at least 8 characters.");
       return;
     }
 
-    if (form.password.length < 6) {
-      setValidationError("Password must contain at least 6 characters.");
+    if (password !== confirmPassword) {
+      setError("Passwords do not match.");
       return;
     }
 
-    if (onRegister) {
-      onRegister({
-        fullName: form.fullName,
-        email: form.email,
-        department: form.department,
-        rollNumber: form.rollNumber,
-        password: form.password
+    if (!department) {
+      setError("Please select your department.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          data: {
+            full_name: fullName.trim(),
+            student_id: studentId.trim(),
+            department,
+          },
+        },
       });
+
+      if (error) throw error;
+
+      if (data.session) {
+        navigate("/dashboard");
+      } else {
+        setMessage(
+          "Account created successfully! Please verify your email before signing in."
+        );
+      }
+    } catch (err) {
+      setError(err.message || "Registration failed. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="register-page">
+    <main className="auth-page register-page">
+      <div className="auth-orb auth-orb-one"></div>
+      <div className="auth-orb auth-orb-two"></div>
+      <div className="auth-orb auth-orb-three"></div>
 
-      {/* ANIMATED BACKGROUND */}
-      <div className="register-bg">
-        <div className="register-glow glow-a"></div>
-        <div className="register-glow glow-b"></div>
-        <div className="register-glow glow-c"></div>
+      <div className="auth-layout">
+        <section className="auth-showcase">
+          <div className="brand">
+            <div className="brand-icon">
+              <GraduationCap size={30} />
+            </div>
+            <span>Campus <strong>Navigator</strong></span>
+          </div>
 
-        <div className="register-shape shape-a"></div>
-        <div className="register-shape shape-b"></div>
-        <div className="register-shape shape-c"></div>
-        <div className="register-shape shape-d"></div>
+          <div className="showcase-content">
+            <span className="eyebrow">
+              <span className="eyebrow-dot"></span>
+              START YOUR JOURNEY
+            </span>
 
-        <div className="register-grid"></div>
-      </div>
+            <h1>
+              Your campus life,
+              <span> made simpler.</span>
+            </h1>
 
-      {/* MAIN CONTENT */}
-      <div className="register-wrapper">
+            <p>
+              Create your student account and get connected with
+              campus information, departments and facilities.
+            </p>
 
-        {/* BRAND */}
-        <div className="register-brand">
-          <RegisterLogo />
-          <h1>Campus Navigator</h1>
-          <p>Explore Your Campus</p>
-        </div>
+            <div className="showcase-features">
+              <div className="feature-item">
+                <div className="feature-icon"><GraduationCap size={20} /></div>
+                <div>
+                  <strong>One student account</strong>
+                  <small>Access your campus portal easily.</small>
+                </div>
+              </div>
 
-        {/* FORM CARD */}
-        <div className="register-card">
+              <div className="feature-item">
+                <div className="feature-icon"><ShieldCheck size={20} /></div>
+                <div>
+                  <strong>Safe and secure</strong>
+                  <small>Register with secure authentication.</small>
+                </div>
+              </div>
+            </div>
+          </div>
 
-          <div className="register-welcome-icon">✦</div>
+          <div className="showcase-footer">
+            © 2026 Campus Navigator · Made for students
+          </div>
+        </section>
 
-          <span className="register-tag">JOIN OUR CAMPUS</span>
+        <section className="auth-form-section">
+          <div className="auth-card register-card">
+            <div className="mobile-brand">
+              <div className="brand-icon"><GraduationCap size={25} /></div>
+              <span>Campus <strong>Navigator</strong></span>
+            </div>
 
-          <h2>Create Account</h2>
+            <div className="form-heading">
+              <span className="form-kicker">JOIN THE COMMUNITY</span>
+              <h2>Create account</h2>
+              <p>Enter your details to get started.</p>
+            </div>
 
-          <p className="register-subtitle">
-            Start your journey with Campus Navigator.
-          </p>
-
-          <form onSubmit={handleSubmit}>
-
-            {/* FULL NAME */}
-            <div className="register-field">
-              <label>Full Name</label>
-              <div className="register-input-box">
-                <span>♙</span>
+            <form onSubmit={handleRegister}>
+              <label className="field-label" htmlFor="full-name">Full name</label>
+              <div className="input-wrap">
+                <User size={19} />
                 <input
+                  id="full-name"
                   type="text"
-                  name="fullName"
                   placeholder="Enter your full name"
-                  value={form.fullName}
-                  onChange={updateField}
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  autoComplete="name"
                   required
                 />
               </div>
-            </div>
 
-            {/* EMAIL */}
-            <div className="register-field">
-              <label>Email Address</label>
-              <div className="register-input-box">
-                <span>✉</span>
+              <label className="field-label" htmlFor="register-email">Email address</label>
+              <div className="input-wrap">
+                <Mail size={19} />
                 <input
+                  id="register-email"
                   type="email"
-                  name="email"
                   placeholder="Enter your email"
-                  value={form.email}
-                  onChange={updateField}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="email"
                   required
                 />
               </div>
-            </div>
 
-            {/* DEPARTMENT */}
-            <div className="register-field">
-              <label>Department</label>
-              <div className="register-input-box">
-                <span>▤</span>
+              <label className="field-label" htmlFor="student-id">
+                Student ID <span className="optional-text">(Optional)</span>
+              </label>
+              <div className="input-wrap">
+                <Hash size={19} />
+                <input
+                  id="student-id"
+                  type="text"
+                  placeholder="Enter your student ID"
+                  value={studentId}
+                  onChange={(e) => setStudentId(e.target.value)}
+                />
+              </div>
+
+              <label className="field-label" htmlFor="department">Department</label>
+              <div className="input-wrap select-wrap">
+                <GraduationCap size={19} />
                 <select
-                  name="department"
-                  value={form.department}
-                  onChange={updateField}
+                  id="department"
+                  value={department}
+                  onChange={(e) => setDepartment(e.target.value)}
                   required
                 >
                   <option value="">Select your department</option>
@@ -160,119 +215,99 @@ export default function Register({
                   <option value="Information Technology">Information Technology</option>
                   <option value="Civil Engineering">Civil Engineering</option>
                   <option value="Electrical Engineering">Electrical Engineering</option>
-                  <option value="Electronics & Communication">Electronics & Communication</option>
-                  <option value="Architecture">Architecture</option>
-                  <option value="Textile Design">Textile Design</option>
+                  <option value="Mechanical Engineering">Mechanical Engineering</option>
                   <option value="Other">Other</option>
                 </select>
               </div>
-            </div>
 
-            {/* ROLL NUMBER */}
-            <div className="register-field">
-              <label>Roll Number</label>
-              <div className="register-input-box">
-                <span>№</span>
+              <label className="field-label" htmlFor="register-password">Password</label>
+              <div className="input-wrap">
+                <Lock size={19} />
                 <input
-                  type="text"
-                  name="rollNumber"
-                  placeholder="Enter your roll number"
-                  value={form.rollNumber}
-                  onChange={updateField}
-                  required
-                />
-              </div>
-            </div>
-
-            {/* PASSWORD */}
-            <div className="register-field">
-              <label>Password</label>
-              <div className="register-input-box">
-                <span>♙</span>
-                <input
+                  id="register-password"
                   type={showPassword ? "text" : "password"}
-                  name="password"
                   placeholder="Create a password"
-                  value={form.password}
-                  onChange={updateField}
-                  minLength={6}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="new-password"
                   required
                 />
                 <button
                   type="button"
-                  className="register-toggle"
+                  className="eye-button"
                   onClick={() => setShowPassword(!showPassword)}
+                  aria-label="Toggle password visibility"
                 >
-                  {showPassword ? "Hide" : "Show"}
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                 </button>
               </div>
-            </div>
 
-            {/* CONFIRM PASSWORD */}
-            <div className="register-field">
-              <label>Confirm Password</label>
-              <div className="register-input-box">
-                <span>♙</span>
+              <div className="strength-area">
+                <div className="strength-bars">
+                  {[1, 2, 3, 4].map((item) => (
+                    <span
+                      key={item}
+                      className={strength >= item ? "strength-active" : ""}
+                    ></span>
+                  ))}
+                </div>
+                <small>
+                  {password.length === 0
+                    ? "Password strength"
+                    : strength <= 1
+                    ? "Weak password"
+                    : strength <= 3
+                    ? "Medium password"
+                    : "Strong password"}
+                </small>
+              </div>
+
+              <label className="field-label" htmlFor="confirm-password">
+                Confirm password
+              </label>
+              <div className="input-wrap">
+                <Lock size={19} />
                 <input
+                  id="confirm-password"
                   type={showConfirm ? "text" : "password"}
-                  name="confirmPassword"
-                  placeholder="Confirm your password"
-                  value={form.confirmPassword}
-                  onChange={updateField}
+                  placeholder="Re-enter your password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  autoComplete="new-password"
                   required
                 />
                 <button
                   type="button"
-                  className="register-toggle"
+                  className="eye-button"
                   onClick={() => setShowConfirm(!showConfirm)}
+                  aria-label="Toggle confirm password visibility"
                 >
-                  {showConfirm ? "Hide" : "Show"}
+                  {showConfirm ? <EyeOff size={19} /> : <Eye size={19} />}
                 </button>
               </div>
+
+              {error && <div className="auth-alert error-alert">{error}</div>}
+              {message && <div className="auth-alert success-alert">{message}</div>}
+
+              <button className="auth-submit" type="submit" disabled={loading}>
+                {loading ? "Creating account..." : "Create Account"}
+                {!loading && <ArrowRight size={19} />}
+              </button>
+            </form>
+
+            <div className="auth-divider"><span>ALREADY A MEMBER?</span></div>
+
+            <p className="switch-auth">
+              Already have an account? <Link to="/login">Sign in</Link>
+            </p>
+
+            <div className="secure-note">
+              <ShieldCheck size={16} />
+              Your information is securely handled.
             </div>
-
-            {validationError && (
-              <div className="register-error">
-                {validationError}
-              </div>
-            )}
-
-            {error && (
-              <div className="register-error">{error}</div>
-            )}
-
-            {/* CREATE ACCOUNT */}
-            <button
-              type="submit"
-              className="register-submit"
-              disabled={loading}
-            >
-              <span>
-                {loading ? "Creating Account..." : "Create Account"}
-              </span>
-              <span className="register-arrow">→</span>
-            </button>
-
-          </form>
-
-          <div className="register-divider">
-            <span>ALREADY A MEMBER?</span>
           </div>
-
-          <p className="register-login-text">
-            Already have an account?
-            <Link to="/login"> Sign In</Link>
-          </p>
-
-        </div>
-
-        {/* FOOTER */}
-        <div className="register-footer">
-          <span>✦ Your Campus, Your Journey</span>
-          <span>© 2026 Campus Navigator</span>
-        </div>
-
+        </section>
       </div>
-    </div>
+    </main>
   );
 }

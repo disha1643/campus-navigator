@@ -1,128 +1,222 @@
 
 import React, { useState } from "react";
-import { supabase } from "../lib/supabase";
-import { useNavigate, Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  GraduationCap,
+  MapPin,
+  ShieldCheck,
+} from "lucide-react";
+import { supabase } from "../supabaseClient";
+import "./Auth.css";
 
-function Login() {
+export default function Login() {
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    setError("");
     setMessage("");
     setLoading(true);
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
 
-    setLoading(false);
+      if (error) throw error;
 
-    if (error) {
-      setMessage(error.message);
+      navigate("/dashboard");
+    } catch (err) {
+      setError(err.message || "Unable to sign in. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleForgotPassword = async () => {
+    setError("");
+    setMessage("");
+
+    if (!email.trim()) {
+      setError("Please enter your email address first.");
       return;
     }
 
-    if (data.user) {
-      navigate("/dashboard");
+    setLoading(true);
+
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(
+        email.trim(),
+        {
+          redirectTo: `${window.location.origin}/reset-password`,
+        }
+      );
+
+      if (error) throw error;
+
+      setMessage("Password reset link sent. Please check your email.");
+    } catch (err) {
+      setError(err.message || "Could not send reset link.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div style={styles.container}>
-      <form onSubmit={handleLogin} style={styles.form}>
-        <h1 style={styles.heading}>Campus Navigator</h1>
-        <h2 style={styles.subheading}>Student Login</h2>
+    <main className="auth-page">
+      <div className="auth-orb auth-orb-one"></div>
+      <div className="auth-orb auth-orb-two"></div>
+      <div className="auth-orb auth-orb-three"></div>
 
-        <input
-          style={styles.input}
-          type="email"
-          placeholder="Enter Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
+      <div className="auth-layout">
+        <section className="auth-showcase">
+          <div className="brand">
+            <div className="brand-icon">
+              <GraduationCap size={30} />
+            </div>
+            <span>Campus <strong>Navigator</strong></span>
+          </div>
 
-        <input
-          style={styles.input}
-          type="password"
-          placeholder="Enter Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
+          <div className="showcase-content">
+            <span className="eyebrow">
+              <span className="eyebrow-dot"></span>
+              YOUR CAMPUS, CONNECTED
+            </span>
 
-        <button style={styles.button} type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
-        </button>
+            <h1>
+              Welcome back to your
+              <span> campus journey.</span>
+            </h1>
 
-        {message && <p style={styles.message}>{message}</p>}
+            <p>
+              Discover your campus, connect with your college community
+              and find everything you need in one place.
+            </p>
 
-        <p style={styles.text}>
-          Don't have an account? <Link to="/register">Register</Link>
-        </p>
-      </form>
-    </div>
+            <div className="showcase-features">
+              <div className="feature-item">
+                <div className="feature-icon"><MapPin size={20} /></div>
+                <div>
+                  <strong>Explore your campus</strong>
+                  <small>Find buildings and important locations.</small>
+                </div>
+              </div>
+
+              <div className="feature-item">
+                <div className="feature-icon"><ShieldCheck size={20} /></div>
+                <div>
+                  <strong>Secure student access</strong>
+                  <small>Your account is protected with authentication.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="showcase-footer">
+            © 2026 Campus Navigator · Made for students
+          </div>
+        </section>
+
+        <section className="auth-form-section">
+          <div className="auth-card">
+            <div className="mobile-brand">
+              <div className="brand-icon"><GraduationCap size={25} /></div>
+              <span>Campus <strong>Navigator</strong></span>
+            </div>
+
+            <div className="form-heading">
+              <span className="form-kicker">STUDENT PORTAL</span>
+              <h2>Welcome back!</h2>
+              <p>Sign in to continue your campus journey.</p>
+            </div>
+
+            <form onSubmit={handleLogin}>
+              <label className="field-label" htmlFor="login-email">
+                Email address
+              </label>
+              <div className="input-wrap">
+                <Mail size={19} />
+                <input
+                  id="login-email"
+                  type="email"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="email"
+                  required
+                />
+              </div>
+
+              <div className="password-label-row">
+                <label className="field-label" htmlFor="login-password">
+                  Password
+                </label>
+                <button
+                  className="text-button"
+                  type="button"
+                  onClick={handleForgotPassword}
+                  disabled={loading}
+                >
+                  Forgot password?
+                </button>
+              </div>
+
+              <div className="input-wrap">
+                <Lock size={19} />
+                <input
+                  id="login-password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  className="eye-button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label="Toggle password visibility"
+                >
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                </button>
+              </div>
+
+              {error && <div className="auth-alert error-alert">{error}</div>}
+              {message && <div className="auth-alert success-alert">{message}</div>}
+
+              <button className="auth-submit" type="submit" disabled={loading}>
+                {loading ? "Please wait..." : "Sign In"}
+                {!loading && <ArrowRight size={19} />}
+              </button>
+            </form>
+
+            <div className="auth-divider"><span>NEW TO CAMPUS NAVIGATOR?</span></div>
+
+            <p className="switch-auth">
+              Don't have an account? <Link to="/register">Create account</Link>
+            </p>
+
+            <div className="secure-note">
+              <ShieldCheck size={16} />
+              Secure authentication powered by Supabase
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }
-
-const styles = {
-  container: {
-    minHeight: "100vh",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    background: "#eef2ff",
-    padding: "20px",
-  },
-  form: {
-    width: "100%",
-    maxWidth: "400px",
-    padding: "30px",
-    background: "white",
-    borderRadius: "15px",
-    boxShadow: "0 5px 25px rgba(0,0,0,0.1)",
-  },
-  heading: {
-    textAlign: "center",
-    color: "#3730a3",
-  },
-  subheading: {
-    textAlign: "center",
-    marginBottom: "25px",
-  },
-  input: {
-    width: "100%",
-    padding: "12px",
-    marginBottom: "15px",
-    border: "1px solid #ccc",
-    borderRadius: "7px",
-    boxSizing: "border-box",
-    fontSize: "15px",
-  },
-  button: {
-    width: "100%",
-    padding: "13px",
-    background: "#4f46e5",
-    color: "white",
-    border: "none",
-    borderRadius: "7px",
-    cursor: "pointer",
-    fontSize: "16px",
-  },
-  message: {
-    textAlign: "center",
-    color: "red",
-  },
-  text: {
-    textAlign: "center",
-    marginTop: "20px",
-  },
-};
-
-export default Login;

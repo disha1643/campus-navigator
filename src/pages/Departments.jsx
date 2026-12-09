@@ -1,341 +1,276 @@
 
 import React, { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import {
+  GraduationCap, Search, Users, X, ArrowUpRight,
+  LayoutDashboard, House, MapPin, UserRound,
+  BookOpen, Menu, Sparkles, Building2
+} from "lucide-react";
 import "./Departments.css";
 
-const departmentData = [
+const departments = [
   {
-    id: 1,
-    name: "Computer Engineering",
-    short: "CE",
-    icon: "💻",
-    category: "Technology",
-    color: "violet",
-    hod: "HOD Name",
-    location: "Academic Block A",
-    floor: "2nd Floor",
-    labs: ["Programming Lab", "Computer Lab 1", "Computer Lab 2"],
-    subjects: ["Programming", "Database", "Web Development"],
-    description:
-      "Explore programming, software development, databases and modern computing technologies.",
+    id: 1, name: "Architecture", code: "DAA", icon: "🏛️",
+    faculty: ["Sangita J. Vaghasiya", "Pratik M. Bagul", "Mrigya H. Desai", "Rahul K. Ghoniya"]
   },
   {
-    id: 2,
-    name: "Information Technology",
-    short: "IT",
-    icon: "🌐",
-    category: "Technology",
-    color: "blue",
-    hod: "HOD Name",
-    location: "Academic Block A",
-    floor: "3rd Floor",
-    labs: ["IT Lab 1", "Networking Lab", "Internet Lab"],
-    subjects: ["Networking", "Cyber Security", "Web Technology"],
-    description:
-      "Discover networking, information systems, cybersecurity and digital technologies.",
+    id: 2, name: "Computer Engineering", code: "DCE", icon: "💻",
+    faculty: [
+      "Jignesh M. Joshi", "Pratiksha D. Chaudhari", "Nitin S. Birari",
+      "Naman S. Khandelwal", "Harsh M. Shah", "Mahendra J. Gohil",
+      "Arti N. Chauhan", "Mona M. Umaria", "Jigish H. Rana",
+      "Khyati H. Patel", "Harshada K. Patel", "Priya A. Mali",
+      "Rajvi K. Chinaiwala", "Urvashi R. Patel", "Yogita M. Patel",
+      "Bharat R. Mahyavanshi", "Ila K. Patel", "Sandip I. Patel"
+    ]
   },
   {
-    id: 3,
-    name: "Electrical Engineering",
-    short: "EE",
-    icon: "⚡",
-    category: "Engineering",
-    color: "orange",
-    hod: "HOD Name",
-    location: "Academic Block B",
-    floor: "1st Floor",
-    labs: ["Electrical Machine Lab", "Wiring Lab", "Power Lab"],
-    subjects: ["Electrical Machines", "Power Systems", "Circuit Theory"],
-    description:
-      "Learn about electrical circuits, machines, power systems and practical applications.",
+    id: 3, name: "Electronics & Communication", code: "DEC", icon: "🔌",
+    faculty: [
+      "Kundan N. Vaghela", "Alpesh R. Sankaliya", "AshishKumar M. Patel",
+      "Jinal R. Patel", "Gaurang R. Gajjar", "Kalpna R. Chaudhari",
+      "Purvi A. Patel", "Dhruwank Y. Vankawala", "Alpesh D. Dobariya",
+      "Ramesh P. Hun", "Vipulkumar R. Dodiya", "Divyeshkumar U. Patel",
+      "Ila M. Mistry", "Parth D. Patel", "Kalpesh F. Chaudhari",
+      "Nitesh N. Gamit", "Hiral R. Mehta"
+    ]
   },
   {
-    id: 4,
-    name: "Civil Engineering",
-    short: "CEV",
-    icon: "🏗️",
-    category: "Engineering",
-    color: "green",
-    hod: "HOD Name",
-    location: "Academic Block B",
-    floor: "Ground Floor",
-    labs: ["Survey Lab", "Material Testing Lab", "Civil Workshop"],
-    subjects: ["Surveying", "Construction", "Structural Engineering"],
-    description:
-      "Explore construction, surveying, structural design and infrastructure development.",
+    id: 4, name: "Electrical Engineering", code: "Electrical", icon: "⚡",
+    faculty: [
+      "Soniyaba Kirtansinh Mahida",
+      "Nirankumar Bhupendrabhai Kantharia",
+      "Pratik Divyaprakash Rathod",
+      "Sanjeshkumar Saileshbhai Gamit"
+    ]
   },
   {
-    id: 5,
-    name: "Mechanical Engineering",
-    short: "ME",
-    icon: "⚙️",
-    category: "Engineering",
-    color: "pink",
-    hod: "HOD Name",
-    location: "Workshop Block",
-    floor: "Ground Floor",
-    labs: ["Machine Shop", "Mechanical Workshop", "CAD Lab"],
-    subjects: ["Manufacturing", "Thermodynamics", "Engineering Mechanics"],
-    description:
-      "Understand machines, manufacturing processes, mechanics and engineering design.",
+    id: 5, name: "Information & Communication Technology", code: "ICT", icon: "🌐",
+    faculty: []
   },
   {
-    id: 6,
-    name: "Electronics Engineering",
-    short: "EC",
-    icon: "🔌",
-    category: "Technology",
-    color: "cyan",
-    hod: "HOD Name",
-    location: "Academic Block A",
-    floor: "1st Floor",
-    labs: ["Electronics Lab", "Communication Lab", "Microprocessor Lab"],
-    subjects: ["Electronic Devices", "Microcontrollers", "Communication"],
-    description:
-      "Study electronic circuits, communication systems and embedded technologies.",
+    id: 6, name: "Information Technology", code: "IT", icon: "🖥️",
+    faculty: [
+      "Jigna Desai", "Pragneshkumar Patel", "Roshankumar Rohit",
+      "Vilasbhai Vasava", "Rajesh Pradhan", "Zankhnaben Patel"
+    ]
   },
+  {
+    id: 7, name: "Textile Design", code: "DTD", icon: "🧵",
+    faculty: [
+      "Shailesh Goswami", "Pritesh P. Rana",
+      "Unnati Kothari", "Mukesh V. Kanani"
+    ]
+  },
+  {
+    id: 8, name: "Science & Humanities", code: "GEN", icon: "🔬",
+    faculty: [
+      "Nimisha S. Patel", "Mitesh J. Joshi",
+      "Vaishali S. Biradar", "Nitin P. Patel", "Pinkal N. Patel"
+    ]
+  }
 ];
 
-const filters = ["All Departments", "Technology", "Engineering"];
-
-function Departments() {
-  const navigate = useNavigate();
-  const [search, setSearch] = useState("");
-  const [activeFilter, setActiveFilter] = useState("All Departments");
-  const [selected, setSelected] = useState(null);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-
-  const filteredDepartments = useMemo(() => {
-    return departmentData.filter((dept) => {
-      const matchesSearch =
-        dept.name.toLowerCase().includes(search.toLowerCase()) ||
-        dept.location.toLowerCase().includes(search.toLowerCase());
-
-      const matchesFilter =
-        activeFilter === "All Departments" ||
-        dept.category === activeFilter;
-
-      return matchesSearch && matchesFilter;
-    });
-  }, [search, activeFilter]);
+function Sidebar({ sidebarOpen, closeSidebar }) {
+  const menuItems = [
+    { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
+    { name: "Home", path: "/", icon: House },
+    { name: "Departments", path: "/departments", icon: BookOpen },
+    { name: "Campus Map", path: "/campus-map", icon: MapPin },
+    { name: "My Profile", path: "/profile", icon: UserRound }
+  ];
 
   return (
-    <div className="campus-layout">
-      {sidebarOpen && (
-        <div
-          className="sidebar-overlay"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
-
-      <aside className={`campus-sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
-        <div className="sidebar-brand">
-          <div className="brand-logo">C</div>
+    <>
+      {sidebarOpen && <div className="cn-overlay" onClick={closeSidebar} />}
+      <aside className={`cn-sidebar ${sidebarOpen ? "cn-sidebar-open" : ""}`}>
+        <div className="cn-brand">
+          <div className="cn-brand-icon"><GraduationCap size={25} /></div>
           <div>
-            <h2>Campus<span>Navigator</span></h2>
-            <p>SMART CAMPUS PORTAL</p>
+            <h2>Campus</h2>
+            <span>Navigator</span>
+            <small>SMART CAMPUS PORTAL</small>
           </div>
         </div>
 
-        <div className="sidebar-label">MAIN MENU</div>
+        <p className="cn-menu-label">MAIN MENU</p>
 
-        <nav className="sidebar-nav">
-          <button onClick={() => navigate("/dashboard")}>
-            <span>⌂</span> Dashboard
-          </button>
-          <button className="active">
-            <span>▦</span> Departments
-            <i />
-          </button>
-          <button onClick={() => navigate("/campus-map")}>
-            <span>⌖</span> Campus Map
-          </button>
-          <button onClick={() => navigate("/profile")}>
-            <span>♙</span> My Profile
-          </button>
+        <nav className="cn-menu">
+          {menuItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === "/"}
+                onClick={closeSidebar}
+                className={({ isActive }) =>
+                  `cn-menu-link ${isActive ? "active" : ""}`
+                }
+              >
+                <Icon size={19} />
+                <span>{item.name}</span>
+              </NavLink>
+            );
+          })}
         </nav>
 
-        <div className="sidebar-help">
-          <div className="help-icon">✦</div>
-          <h3>Need help?</h3>
-          <p>Explore your campus easily with Campus Navigator.</p>
-          <button onClick={() => navigate("/campus-map")}>
-            Explore Map →
-          </button>
+        <div className="cn-sidebar-help">
+          <div className="cn-help-icon"><Sparkles size={20} /></div>
+          <h3>Explore your campus</h3>
+          <p>Find departments, faculty and campus locations easily.</p>
+          <NavLink to="/campus-map" onClick={closeSidebar}>
+            Explore Map <ArrowUpRight size={15} />
+          </NavLink>
         </div>
 
-        <div className="sidebar-bottom">
-          <div className="college-mini-logo">GP</div>
+        <div className="cn-sidebar-bottom">
+          <div className="cn-college-logo">GP</div>
           <div>
             <strong>Government Polytechnic</strong>
             <span>For Girls, Surat</span>
           </div>
         </div>
       </aside>
+    </>
+  );
+}
 
-      <main className="campus-main">
-        <header className="top-header">
-          <button
-            className="mobile-menu"
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-          >
-            ☰
+export default function Departments() {
+  const [search, setSearch] = useState("");
+  const [selected, setSelected] = useState(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const filtered = useMemo(
+    () => departments.filter((d) =>
+      d.name.toLowerCase().includes(search.toLowerCase()) ||
+      d.code.toLowerCase().includes(search.toLowerCase())
+    ),
+    [search]
+  );
+
+  return (
+    <div className="cn-layout">
+      <Sidebar
+        sidebarOpen={sidebarOpen}
+        closeSidebar={() => setSidebarOpen(false)}
+      />
+
+      <main className="cn-main">
+        <header className="cn-topbar">
+          <button className="cn-mobile-menu" onClick={() => setSidebarOpen(true)}>
+            <Menu size={21} />
           </button>
 
-          <div className="breadcrumb">
-            <span>Pages</span>
-            <b>/</b>
-            <strong>Departments</strong>
+          <div>
+            <span className="cn-eyebrow">CAMPUS NAVIGATOR</span>
+            <h1>Departments</h1>
           </div>
 
-          <div className="header-right">
-            <div className="header-status">
-              <span className="status-dot" />
-              Campus Portal
-            </div>
-            <button
-              className="header-avatar"
-              onClick={() => navigate("/profile")}
-              title="My Profile"
-            >
-              S
-            </button>
-          </div>
+          <NavLink to="/profile" className="cn-topbar-icon" title="My Profile">
+            <UserRound size={20} />
+          </NavLink>
         </header>
 
-        <div className="department-content">
-          <section className="welcome-banner">
-            <div className="banner-content">
-              <span className="banner-tag">✦ EXPLORE YOUR CAMPUS</span>
-              <h1>Discover Your<br />Departments<span>.</span></h1>
+        <div className="cn-page-content">
+          <section className="cn-welcome">
+            <div className="cn-welcome-content">
+              <span className="cn-welcome-tag">
+                <Sparkles size={14} /> EXPLORE YOUR CAMPUS
+              </span>
+              <h2>Discover Our <span>Departments.</span></h2>
               <p>
-                Everything you need to know about your college departments,
-                facilities and academic spaces — all in one place.
+                Find academic departments and explore their faculty members.
+                Your campus information, all in one place.
               </p>
-              <div className="banner-stats">
+
+              <div className="cn-welcome-stats">
                 <div>
-                  <strong>{departmentData.length.toString().padStart(2, "0")}</strong>
+                  <strong>{departments.length.toString().padStart(2, "0")}</strong>
                   <span>Departments</span>
                 </div>
-                <div className="stats-divider" />
+                <i />
+                <div>
+                  <strong>{departments.reduce((total, d) => total + d.faculty.length, 0)}</strong>
+                  <span>Faculty Members</span>
+                </div>
+                <i />
                 <div>
                   <strong>01</strong>
                   <span>Campus</span>
                 </div>
-                <div className="stats-divider" />
-                <div>
-                  <strong>∞</strong>
-                  <span>Possibilities</span>
-                </div>
               </div>
             </div>
-            <div className="banner-art">
-              <div className="art-circle circle-one" />
-              <div className="art-circle circle-two" />
-              <div className="art-building">
-                <div className="building-roof" />
-                <div className="building-body">
-                  <div className="building-columns">
-                    <i /><i /><i />
-                  </div>
-                  <div className="building-door" />
-                </div>
-              </div>
-              <div className="floating-star star-one">✦</div>
-              <div className="floating-star star-two">✧</div>
-              <div className="floating-pill">🎓 &nbsp; Learn & Grow</div>
+
+            <div className="cn-welcome-art">
+              <div className="cn-art-ring ring-one" />
+              <div className="cn-art-ring ring-two" />
+              <div className="cn-art-cap">🎓</div>
+              <span className="cn-art-star star-a">✦</span>
+              <span className="cn-art-star star-b">✧</span>
+              <div className="cn-art-pill">Learn & Grow ✨</div>
             </div>
           </section>
 
-          <section className="section-heading">
-            <div>
-              <span className="section-overline">ACADEMIC DIRECTORY</span>
-              <h2>Explore Departments</h2>
-              <p>Find the right department and discover its facilities.</p>
+          <section className="cn-content">
+            <div className="cn-section-title">
+              <div>
+                <span className="cn-section-overline">ACADEMIC DIRECTORY</span>
+                <h2>All Departments</h2>
+                <p>Explore the academic departments of the college.</p>
+              </div>
+              <span className="cn-count">{filtered.length} Departments</span>
             </div>
-            <div className="total-count">
-              <span>Showing</span>
-              <strong>{filteredDepartments.length} results</strong>
-            </div>
-          </section>
 
-          <section className="department-tools">
-            <div className="department-search">
-              <span>⌕</span>
+            <div className="cn-search">
+              <Search size={19} />
               <input
                 type="text"
-                placeholder="Search department or location..."
+                placeholder="Search department..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
               {search && (
-                <button onClick={() => setSearch("")}>×</button>
+                <button onClick={() => setSearch("")}><X size={17} /></button>
               )}
             </div>
 
-            <div className="filter-list">
-              {filters.map((filter) => (
-                <button
-                  key={filter}
-                  className={activeFilter === filter ? "selected-filter" : ""}
-                  onClick={() => setActiveFilter(filter)}
-                >
-                  {filter}
-                </button>
-              ))}
-            </div>
-          </section>
-
-          <section className="department-grid">
-            {filteredDepartments.map((dept) => (
-              <article className="premium-dept-card" key={dept.id}>
-                <div className={`dept-card-top ${dept.color}`}>
-                  <div className="dept-icon-box">{dept.icon}</div>
-                  <span className="dept-card-code">{dept.short}</span>
-                  <span className="dept-deco-circle" />
-                </div>
-
-                <div className="premium-card-body">
-                  <div className="dept-category">{dept.category} DEPARTMENT</div>
-                  <h3>{dept.name}</h3>
-                  <p>{dept.description}</p>
-
-                  <div className="dept-location-row">
-                    <span>⌖</span>
-                    <div>
-                      <strong>{dept.location}</strong>
-                      <small>{dept.floor}</small>
-                    </div>
+            <div className="cn-dept-grid">
+              {filtered.map((dept, index) => (
+                <article className="cn-dept-card" key={dept.id}>
+                  <div className={`cn-card-top cn-card-color-${index % 6}`}>
+                    <div className="cn-dept-icon">{dept.icon}</div>
+                    <span>{dept.code}</span>
+                    <div className="cn-card-decoration" />
                   </div>
 
-                  <button
-                    className="details-button"
-                    onClick={() => setSelected(dept)}
-                  >
-                    Explore Department <span>↗</span>
-                  </button>
-                </div>
-              </article>
-            ))}
+                  <div className="cn-card-body">
+                    <span className="cn-card-label">ACADEMIC DEPARTMENT</span>
+                    <h3>{dept.name}</h3>
+                    <div className="cn-faculty-count">
+                      <Users size={16} />
+                      <span>{dept.faculty.length} Faculty Members</span>
+                    </div>
+
+                    <button onClick={() => setSelected(dept)}>
+                      View Details <ArrowUpRight size={16} />
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {filtered.length === 0 && (
+              <div className="cn-no-results">
+                <Search size={35} />
+                <h3>No departments found</h3>
+                <p>Try another search.</p>
+                <button onClick={() => setSearch("")}>Clear Search</button>
+              </div>
+            )}
           </section>
 
-          {filteredDepartments.length === 0 && (
-            <div className="no-departments">
-              <span>🔍</span>
-              <h3>No departments found</h3>
-              <p>Try another search term or choose a different category.</p>
-              <button
-                onClick={() => {
-                  setSearch("");
-                  setActiveFilter("All Departments");
-                }}
-              >
-                Reset Filters
-              </button>
-            </div>
-          )}
-
-          <footer className="main-footer">
+          <footer className="cn-footer">
             <span>© 2026 Campus Navigator</span>
             <span>Made for smarter campus experiences ✦</span>
           </footer>
@@ -343,60 +278,57 @@ function Departments() {
       </main>
 
       {selected && (
-        <div className="detail-backdrop" onClick={() => setSelected(null)}>
-          <div
-            className="department-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className={`modal-banner ${selected.color}`}>
-              <button
-                className="modal-close"
-                onClick={() => setSelected(null)}
-              >
-                ×
+        <div className="cn-modal-bg" onClick={() => setSelected(null)}>
+          <div className="cn-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="cn-modal-header">
+              <button className="cn-close" onClick={() => setSelected(null)}>
+                <X size={19} />
               </button>
-              <div className="modal-dept-icon">{selected.icon}</div>
-              <span>{selected.category} DEPARTMENT</span>
+
+              <div className="cn-modal-icon">{selected.icon}</div>
+              <span className="cn-eyebrow">DEPARTMENT DETAILS</span>
               <h2>{selected.name}</h2>
+              <p>Department Code: {selected.code}</p>
             </div>
 
-            <div className="modal-content">
-              <p className="modal-description">{selected.description}</p>
-
-              <div className="modal-info-grid">
+            <div className="cn-modal-content">
+              <div className="cn-modal-info">
                 <div>
-                  <span>HEAD OF DEPARTMENT</span>
-                  <strong>♙ {selected.hod}</strong>
+                  <Users size={18} />
+                  <span>Faculty Members</span>
+                  <strong>{selected.faculty.length}</strong>
                 </div>
                 <div>
-                  <span>DEPARTMENT LOCATION</span>
-                  <strong>⌖ {selected.location}</strong>
-                </div>
-                <div>
-                  <span>FLOOR</span>
-                  <strong>▤ {selected.floor}</strong>
+                  <Building2 size={18} />
+                  <span>Department</span>
+                  <strong>{selected.code}</strong>
                 </div>
               </div>
 
-              <h3>Laboratories & Facilities</h3>
-              <div className="modal-tags">
-                {selected.labs.map((lab) => (
-                  <span key={lab}>✦ {lab}</span>
-                ))}
-              </div>
+              <h3 className="cn-faculty-title">
+                <Users size={18} /> Faculty Members
+              </h3>
 
-              <h3>Key Study Areas</h3>
-              <div className="modal-tags">
-                {selected.subjects.map((subject) => (
-                  <span key={subject}>{subject}</span>
-                ))}
-              </div>
+              {selected.faculty.length > 0 ? (
+                <div className="cn-faculty-grid">
+                  {selected.faculty.map((name, index) => (
+                    <div className="cn-faculty" key={index}>
+                      <div className="cn-avatar">{name.charAt(0)}</div>
+                      <div>
+                        <strong>{name}</strong>
+                        <span>Faculty Member</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="cn-no-faculty">
+                  Faculty details are not available yet.
+                </p>
+              )}
 
-              <button
-                className="modal-done"
-                onClick={() => setSelected(null)}
-              >
-                Done
+              <button className="cn-modal-done" onClick={() => setSelected(null)}>
+                Close Details
               </button>
             </div>
           </div>
@@ -405,5 +337,3 @@ function Departments() {
     </div>
   );
 }
-
-export default Departments;

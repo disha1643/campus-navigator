@@ -1,279 +1,316 @@
 
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { supabase } from "../lib/supabase";
+import "./Profile.css";
+import { Link } from "react-router-dom";
+import {
+  UserRound, LayoutDashboard, Home, Building2,
+  MapPinned, Mail, GraduationCap, IdCard,
+  Pencil, Save, X, LogOut, Menu
+} from "lucide-react";
+import { supabase } from "../supabaseClient";
 import "./Profile.css";
 
 export default function Profile() {
-  const navigate = useNavigate();
-
   const [user, setUser] = useState(null);
+  const [profile, setProfile] = useState({
+    full_name: "",
+    email: "",
+    student_id: "",
+    department: ""
+  });
   const [editing, setEditing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState("");
-
-  const [form, setForm] = useState({
-    full_name: "",
-    roll_number: "",
-    department: "",
-  });
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    getProfile();
+    loadProfile();
   }, []);
 
-  const getProfile = async () => {
-    const { data, error } = await supabase.auth.getUser();
+  const loadProfile = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
 
-    if (error || !data.user) {
-      navigate("/login");
+    if (!user) {
+      window.location.href = "/login";
       return;
     }
 
-    const currentUser = data.user;
-    const details = currentUser.user_metadata || {};
+    setUser(user);
 
-    setUser(currentUser);
-    setForm({
-      full_name: details.full_name || "",
-      roll_number: details.roll_number || "",
-      department: details.department || "",
+    const { data } = await supabase
+      .from("profiles")
+      .select("full_name, email, student_id, department")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    setProfile({
+      full_name:
+        data?.full_name ||
+        user.user_metadata?.full_name ||
+        "",
+      email: user.email || "",
+      student_id: data?.student_id || "",
+      department: data?.department || ""
     });
 
     setLoading(false);
   };
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setProfile({
+      ...profile,
+      [e.target.name]: e.target.value
+    });
   };
 
   const saveProfile = async () => {
+    if (!user) return;
+
     setSaving(true);
-    setMessage("");
 
-    const { data, error } = await supabase.auth.updateUser({
-      data: {
-        full_name: form.full_name,
-        roll_number: form.roll_number,
-        department: form.department,
-      },
-    });
-
-    setSaving(false);
+    const { error } = await supabase
+      .from("profiles")
+      .upsert({
+        id: user.id,
+        full_name: profile.full_name,
+        email: user.email,
+        student_id: profile.student_id,
+        department: profile.department
+      });
 
     if (error) {
-      setMessage(error.message);
-      return;
+      alert("Could not save profile: " + error.message);
+    } else {
+      await supabase.auth.updateUser({
+        data: { full_name: profile.full_name }
+      });
+      alert("Profile updated successfully!");
+      setEditing(false);
     }
 
-    setUser(data.user);
-    setEditing(false);
-    setMessage("Profile updated successfully!");
+    setSaving(false);
   };
 
-  const cancelEdit = () => {
-    const details = user?.user_metadata || {};
-
-    setForm({
-      full_name: details.full_name || "",
-      roll_number: details.roll_number || "",
-      department: details.department || "",
-    });
-
-    setEditing(false);
-    setMessage("");
+  const logout = async () => {
+    await supabase.auth.signOut();
+    window.location.href = "/login";
   };
 
   if (loading) {
-    return <div className="profile-loading">Loading your profile...</div>;
+    return <div className="profile-loading">Loading Profile...</div>;
   }
 
-  const initial = (form.full_name || user?.email || "S")
-    .charAt(0)
-    .toUpperCase();
+  const initial = profile.full_name
+    ? profile.full_name.charAt(0).toUpperCase()
+    : "S";
 
   return (
     <div className="profile-layout">
-      <aside className="profile-sidebar">
+
+      <aside className={`profile-sidebar ${menuOpen ? "show" : ""}`}>
         <div className="profile-brand">
-          <div className="profile-brand-icon">C</div>
+          <div className="profile-brand-icon">
+            <GraduationCap size={27} />
+          </div>
           <div>
-            <h2>Campus Navigator</h2>
-            <span>Student Portal</span>
+            <h2>Campus</h2>
+            <span>Navigator</span>
           </div>
         </div>
 
-        <p className="profile-menu-title">MAIN MENU</p>
+        <p className="profile-menu-label">MAIN MENU</p>
 
         <nav className="profile-nav">
-          <button onClick={() => navigate("/dashboard")}>
-            <span>▦</span> Dashboard
-          </button>
-          <button onClick={() => navigate("/departments")}>
-            <span>▤</span> Departments
-          </button>
-          <button onClick={() => navigate("/campus-map")}>
-            <span>⌖</span> Campus Map
-          </button>
-          <button className="active">
-            <span>♙</span> My Profile
-          </button>
+          <Link to="/dashboard">
+            <LayoutDashboard size={19} /> Dashboard
+          </Link>
+          <Link to="/">
+            <Home size={19} /> Home
+          </Link>
+          <Link to="/departments">
+            <Building2 size={19} /> Departments
+          </Link>
+          <Link to="/campus-map">
+            <MapPinned size={19} /> Campus Map
+          </Link>
+          <Link to="/profile" className="active">
+            <UserRound size={19} /> My Profile
+          </Link>
         </nav>
 
         <div className="profile-sidebar-bottom">
-          <div className="profile-help-icon">✦</div>
-          <h3>Need Help?</h3>
-          <p>Explore your campus with Campus Navigator.</p>
-          <button onClick={() => navigate("/")}>Visit Home</button>
+          <button onClick={logout}>
+            <LogOut size={18} /> Logout
+          </button>
         </div>
       </aside>
 
       <main className="profile-main">
+
         <header className="profile-topbar">
+          <button
+            className="profile-menu-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <Menu size={23} />
+          </button>
+
           <div>
-            <span className="profile-breadcrumb">Pages / My Profile</span>
+            <span className="profile-top-label">ACCOUNT</span>
             <h2>My Profile</h2>
           </div>
 
-          <div className="profile-top-user">
-            <div className="profile-top-avatar">{initial}</div>
-            <div>
-              <strong>{form.full_name || "Student"}</strong>
-              <span>Student Account</span>
-            </div>
-          </div>
+          <div className="profile-top-avatar">{initial}</div>
         </header>
 
-        <section className="profile-welcome">
+        <section className="profile-heading">
           <div>
-            <span className="profile-eyebrow">STUDENT INFORMATION</span>
+            <span className="profile-eyebrow">PERSONAL SPACE</span>
             <h1>Your Profile</h1>
             <p>Manage your personal information and student details.</p>
           </div>
-          <div className="profile-welcome-art">✦</div>
+
+          {!editing ? (
+            <button
+              className="profile-edit-btn"
+              onClick={() => setEditing(true)}
+            >
+              <Pencil size={17} /> Edit Profile
+            </button>
+          ) : (
+            <button
+              className="profile-cancel-btn"
+              onClick={() => {
+                setEditing(false);
+                loadProfile();
+              }}
+            >
+              <X size={17} /> Cancel
+            </button>
+          )}
         </section>
 
-        {message && (
-          <div className="profile-message">{message}</div>
-        )}
+        <section className="profile-content">
 
-        <section className="profile-content-grid">
-          <div className="profile-card profile-person-card">
+          <div className="profile-hero-card">
+            <div className="profile-hero-decoration decoration-one"></div>
+            <div className="profile-hero-decoration decoration-two"></div>
+
             <div className="profile-avatar-large">{initial}</div>
-            <h2>{form.full_name || "Student Name"}</h2>
-            <p className="profile-email">{user?.email}</p>
-            <span className="profile-verified">✓ Verified Account</span>
 
-            <div className="profile-person-divider" />
-
-            <div className="profile-person-info">
-              <div>
-                <span>Department</span>
-                <strong>{form.department || "Not added"}</strong>
-              </div>
-              <div>
-                <span>Roll Number</span>
-                <strong>{form.roll_number || "Not added"}</strong>
+            <div className="profile-hero-info">
+              <span className="profile-student-badge">
+                <GraduationCap size={14} /> STUDENT ACCOUNT
+              </span>
+              <h2>{profile.full_name || "Student Name"}</h2>
+              <p>{profile.department || "Department not added"}</p>
+              <div className="profile-email-line">
+                <Mail size={15} />
+                {profile.email}
               </div>
             </div>
           </div>
 
-          <div className="profile-card profile-details-card">
-            <div className="profile-section-heading">
+          <div className="profile-details-card">
+            <div className="profile-card-heading">
               <div>
-                <span className="profile-small-label">ACCOUNT DETAILS</span>
-                <h2>Personal Information</h2>
-                <p>Keep your student information up to date.</p>
+                <span>YOUR INFORMATION</span>
+                <h3>Personal Details</h3>
               </div>
-
-              {!editing && (
-                <button
-                  className="profile-edit-btn"
-                  onClick={() => {
-                    setEditing(true);
-                    setMessage("");
-                  }}
-                >
-                  ✎ Edit Profile
-                </button>
-              )}
+              <div className="profile-heading-icon">
+                <IdCard size={23} />
+              </div>
             </div>
 
             <div className="profile-fields">
+
               <div className="profile-field">
                 <label>Full Name</label>
-                <input
-                  name="full_name"
-                  value={form.full_name}
-                  onChange={handleChange}
-                  disabled={!editing}
-                  placeholder="Enter your full name"
-                />
+                <div className="profile-input-wrap">
+                  <UserRound size={18} />
+                  <input
+                    name="full_name"
+                    value={profile.full_name}
+                    onChange={handleChange}
+                    disabled={!editing}
+                    placeholder="Enter your full name"
+                  />
+                </div>
               </div>
 
               <div className="profile-field">
                 <label>Email Address</label>
-                <input value={user?.email || ""} disabled />
-                <small>Email is managed by your login account.</small>
+                <div className="profile-input-wrap">
+                  <Mail size={18} />
+                  <input
+                    value={profile.email}
+                    disabled
+                    placeholder="Email address"
+                  />
+                </div>
+                <small>Email cannot be changed here.</small>
               </div>
 
               <div className="profile-field">
-                <label>Roll Number</label>
-                <input
-                  name="roll_number"
-                  value={form.roll_number}
-                  onChange={handleChange}
-                  disabled={!editing}
-                  placeholder="Enter your roll number"
-                />
+                <label>Student ID</label>
+                <div className="profile-input-wrap">
+                  <IdCard size={18} />
+                  <input
+                    name="student_id"
+                    value={profile.student_id}
+                    onChange={handleChange}
+                    disabled={!editing}
+                    placeholder="Enter student ID"
+                  />
+                </div>
               </div>
 
               <div className="profile-field">
                 <label>Department</label>
-                <input
-                  name="department"
-                  value={form.department}
-                  onChange={handleChange}
-                  disabled={!editing}
-                  placeholder="Enter your department"
-                />
+                <div className="profile-input-wrap">
+                  <Building2 size={18} />
+                  <input
+                    name="department"
+                    value={profile.department}
+                    onChange={handleChange}
+                    disabled={!editing}
+                    placeholder="Enter your department"
+                  />
+                </div>
               </div>
+
             </div>
 
             {editing && (
-              <div className="profile-actions">
-                <button
-                  className="profile-cancel-btn"
-                  onClick={cancelEdit}
-                >
-                  Cancel
-                </button>
+              <div className="profile-save-area">
                 <button
                   className="profile-save-btn"
                   onClick={saveProfile}
                   disabled={saving}
                 >
+                  <Save size={17} />
                   {saving ? "Saving..." : "Save Changes"}
                 </button>
               </div>
             )}
           </div>
-        </section>
 
-        <section className="profile-card profile-college-card">
-          <div className="profile-college-icon">⌂</div>
-          <div>
-            <span className="profile-small-label">YOUR INSTITUTION</span>
-            <h2>Government Polytechnic For Girls, Surat</h2>
-            <p>Campus Navigator · Student Portal</p>
+          <div className="profile-bottom-note">
+            <div className="profile-note-icon">
+              <GraduationCap size={21} />
+            </div>
+            <div>
+              <h4>Welcome to Campus Navigator</h4>
+              <p>Your campus information, all in one place.</p>
+            </div>
           </div>
-          <span className="profile-college-badge">College</span>
+
         </section>
 
         <footer className="profile-footer">
-          © 2026 Campus Navigator · Government Polytechnic For Girls, Surat
+          © 2026 Campus Navigator. All rights reserved.
         </footer>
+
       </main>
     </div>
   );
