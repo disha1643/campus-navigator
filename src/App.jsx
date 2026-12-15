@@ -22,6 +22,9 @@ function App() {
       <Route path="/campus-map" element={<CampusMap />} />
     </Routes>
   );
+  function App() {
+  return <CampusMap />;
+}
 }
 
 export default App;

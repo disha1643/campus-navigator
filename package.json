@@ -11,8 +11,12 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
+    "html5-qrcode": "^2.3.9",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.82.0",
+    "mapbox-gl": "^3.37.0",
+    "ngraph.graph": "^20.1.2",
+    "ngraph.path": "^1.6.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-leaflet": "^5.0.0",
